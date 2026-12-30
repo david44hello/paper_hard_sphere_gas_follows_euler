@@ -2,7 +2,7 @@ paper_claim	lean_declaration	scope_class	scope_notes	comparator
 Theorem 1.1	GasFollowsEuler.Results.theorem_1_1	PROVED	Data smooth in x with values in the weighted space, possibly far from every Maxwellian on a bounded interval. Existence and uniqueness on [0, T] for small ε, the initial layer, the entropy bound C ε^(1+a) after the time Λ ε |log ε| and uniform convergence. The homogeneous solutions are constructed and unique.	yes
 Theorem 1.2	GasFollowsEuler.Results.theorem_1_2	PROVED	Data with ‖f₀‖ₚ ≤ P and relative entropy at most h ε. Existence, uniqueness, both bounds, and closeness in the norm for all times outside of a set with measure at most C′ ε. The constants depend only on p, P, h and the flow, and C′ on κ too.	yes
 Theorem 1.2, the sentence after it	GasFollowsEuler.Results.theorem_1_2_mean	PROVED	The integral of |f − Mᴱ| over a bounded interval of x and all v is at most C ε^(1/2) at every time in [0, T].	yes
-Theorem 1.3	GasFollowsEuler.Results.theorem_1_3	PROVED	The flow of an expanding datum exists for all times, is smooth and unique. All bounds for t ≥ 0 and convergence for t → ∞, for data with small relative entropy and for data far from local equilibrium.	yes
+Theorem 1.3	GasFollowsEuler.Results.theorem_1_3	PROVED	The flow of an expanding datum exists for all times, is smooth and unique. Existence and uniqueness for t ≥ 0, a bound for the norm, the entropy bound C ε and convergence for t → ∞, for data with small relative entropy and for data far from local equilibrium. For the latter the entropy bound holds after the time Λ ε |log ε|.	yes
 Theorem 1.4	GasFollowsEuler.Results.theorem_1_4	PROVED	Waves of the first family, of the third family, or both, without vacuum. The age and the bound depend only on p, P, h and a box with all states of the wave, the one in the middle included.	yes
 Proposition 5.5	GasFollowsEuler.Results.proposition_5_5	PROVED	The bound C (h + 1) for the entropy relative to the centered wave and, for K ≥ 1, the mean distance over |x| ≤ K t, for every solution as in Theorem 1.4 whose age t₀ is large enough. C depends only on p and the box.	yes
 Corollary 1.5	GasFollowsEuler.Results.corollary_1_5	PROVED	Weak waves that start from a jump at t = 0. The strength of the wave is the largest distance between two of its constant states.	yes
@@ -13,41 +13,41 @@ Theorem 1.8	none	NOT IN LEAN	Part II. Flows with contact discontinuities.	no
 Theorem 1.9	none	NOT IN LEAN	Part II. Riemann problems without shocks and vacuum for all times.	no
 Theorem 1.10	none	NOT IN LEAN	Part II. Rarefaction waves of every age.	no
 Theorem 1.11	none	NOT IN LEAN	Part II. The limit for all times for rarefaction waves and expanding flows, for data with finite norm and finite entropy.	no
-Corollary 11.2	none	NOT IN LEAN	Part II. Theorems 1.10 and 1.11 above a mirror, and the convergence in the norm for expanding flows.	no
+Corollary 11.2	none	NOT IN LEAN	Part II. Theorem 1.10 and the part of Theorem 1.11 on waves above a mirror, and the convergence in the norm for expanding flows.	no
 Theorem 12.1	none	NOT IN LEAN	Part II. Riemann problems with a contact discontinuity, and the place of this discontinuity.	no
 Lemma 2.1	GasFollowsEuler.burgers_wave	PROVED	A solution of Burgers' equation of class C³ with the smooth datum of the wave, for 0 < ε ≤ 1, with all bounds of the lemma.	no
-Lemmas 2.2 and 4.1	GasFollowsEuler.exists_reference	PROVED	The smooth reference in the mass coordinate, its bounds, and its distance to the centered wave.	no
-Lemma 2.3	GasFollowsEuler.entropy_cutoff	PROVED	The balance of the weighted entropy in the mass coordinate, with a cut-off in space.	no
-Lemma 2.4, first part	GasFollowsEuler.complete_square	PROVED	The completed square in the entropy production.	no
-Lemma 2.4, second part	GasFollowsEuler.corr_cancel	PROVED	The first correction cancels the entropy that the reference produces.	no
-Lemma 2.5	GasFollowsEuler.entropy_crude	PROVED	The rough bound for the entropy and its production.	no
-Proposition 2.6	GasFollowsEuler.entropy_bound	PROVED	The entropy and the corrected entropy production stay bounded, with a bound that does not depend on the norm. The term with the macroscopic part on the left side of the printed inequality is left out.	no
-Lemma 3.1	GasFollowsEuler.tail_split	PROVED	A part with fast decay in the velocity and a part that decays in time.	no
-Lemma 3.2	GasFollowsEuler.exists_linSolutions	PROVED	Solutions of the linear equations for the two functions of the first correction.	no
-Lemma 3.3	GasFollowsEuler.close_of_entProd	PROVED	Little entropy production means that the gas is close to a Maxwellian.	no
-Lemma 3.4, the first inequality	GasFollowsEuler.hellinger_le_entProd	PROVED	The entropy production bounds the distance to equilibrium without a pointwise lower bound.	no
-Lemma 3.4, (i)	GasFollowsEuler.dist_le_entProd	PROVED	The bound for the weighted distance.	no
-Lemma 3.4, (ii)	GasFollowsEuler.relEnt_le_entProd	PROVED	The bound for the relative entropy.	no
-Lemma 4.2	GasFollowsEuler.entropy_start	PROVED	The entropy relative to the reference at the beginning.	no
-Proposition 4.3	GasFollowsEuler.norm_bound	PROVED	The bound for the norm that uses only entropy.	no
-Proposition 4.4	GasFollowsEuler.global_solution_uniform	PROVED	Existence for all times and the uniform bound.	no
+Lemmas 2.2 and 4.1, in the form that the proofs use	GasFollowsEuler.exists_reference	PROVED	The reference of class C² in the mass coordinate with the bounds of Lemma 2.2, but with a constant and not a multiple of the slope as the bound for the error r, and with an exponent in the bounds for its integrals that may depend on the box. Its distance to the centered wave is at most K t^(−1/3), with a bounded integral of the square.	no
+Lemma 2.3, the inequality	GasFollowsEuler.entropy_cutoff	PROVED	The inequality for the weighted entropy in the mass coordinate, with a cut-off in space: the bound for the entropy production. The equality for smooth solutions is not stated. That the right side is not negative is the lemma EntAux.entropy_cutoff_nonneg.	no
+Lemma 2.4, first part	GasFollowsEuler.complete_square	PROVED	The completed square in the entropy production, for finite entropy production and a bounded measurable correction. The error is the quadratic form.	no
+Lemma 2.4, second part	GasFollowsEuler.corr_cancel	PROVED	The first correction cancels the entropy that the reference produces, up to C (A + r) e^(−κR²), for t₀ ≥ 1, 0 < β ≤ 1/20 and 2 < m ≤ 3, where β gives the radius R and m the growth of the correction.	no
+Lemma 2.5	GasFollowsEuler.entropy_crude	PROVED	The rough bound for the entropy and its production, for a finite entropy at the beginning and a norm of at most W. The constant depends on W.	no
+Proposition 2.6, without the macroscopic term	GasFollowsEuler.entropy_bound	PROVED	The entropy plus a multiple of the corrected entropy production is at most (1 + C t₀^(−α)) times the entropy at the beginning plus C t₀^(−α). C and the smallest t₀ depend on the bound for the norm. The term with the macroscopic part on the left side of the printed inequality is left out.	no
+Lemma 3.1	GasFollowsEuler.tail_split	PROVED	A part with fast decay in the velocity and a part that decays in time, for a solution with a norm of at most W and a collision frequency whose integral along the free paths is at least log 8 on each time interval of a fixed length T₁.	no
+Lemma 3.2, for the two functions of the first correction	GasFollowsEuler.exists_linSolutions	PROVED	Solutions of the linear equations for these two functions, with bounds for them and their first derivatives. The general lemma is not in Lean.	no
+Lemma 3.3	GasFollowsEuler.close_of_entProd	PROVED	Little entropy production means that the gas is close to a Maxwellian, for a gas with a bound for the norm and a lower bound for the density.	no
+Lemma 3.4, the first inequality	GasFollowsEuler.hellinger_le_entProd	PROVED	The entropy production bounds the distance to equilibrium, for a gas with a bound for the norm and a lower bound for the density.	no
+Lemma 3.4, (i)	GasFollowsEuler.dist_le_entProd	PROVED	The bound for the weighted distance, for a gas with finite entropy production, a bound for the norm and a lower bound for the density, that splits as in Lemma 3.1 with q ≥ p. Here 0 ≤ m < p − 4 and 2m + 4 < q.	no
+Lemma 3.4, (ii)	GasFollowsEuler.relEnt_le_entProd	PROVED	The bound for the relative entropy, for a gas with finite entropy production, a bound for the norm and a lower bound for the density, that splits as in Lemma 3.1 with q ≥ p.	no
+Lemma 4.2	GasFollowsEuler.entropy_start	PROVED	The entropy relative to the reference is at most C (h + 1) at the beginning, for t₀ ≥ h + 1.	no
+Proposition 4.3, with a weaker bound in (i)	GasFollowsEuler.norm_bound	PROVED	From bounds for the entropy and its production: the integral of the collision frequency along the free paths is at least log 8 on each time interval of a fixed length T₁, and the norm is at most Γ^(n+2) (P + 1), where P ≥ 1 bounds the norm at the beginning and n counts the time intervals with much entropy production.	no
+Proposition 4.4, existence and bounds	GasFollowsEuler.global_solution_uniform	PROVED	Existence for all times, uniform bounds for the norm and the entropy, and entropy production that tends to zero in time intervals of a fixed length. Uniqueness is proved with Theorem 1.4.	no
 Proposition 4.5	GasFollowsEuler.means_converge	PROVED	Convergence to the reference in the mean.	no
 Proposition 4.6	GasFollowsEuler.norm_converges	PROVED	Convergence in the norm, uniformly in space.	no
 Lemma 4.7	GasFollowsEuler.space_converges	PROVED	The reference converges to the centered wave.	no
 Section 5.1	GasFollowsEuler.flow_reference	PROVED	A smooth flow in its mass coordinate is a reference with constants that do not depend on ε.	no
-Lemma 5.2	GasFollowsEuler.macroP_le_velEnt	PROVED	The bound for the macroscopic part by the entropy.	no
-Lemma 5.3	GasFollowsEuler.good_times	PROVED	After a time with little entropy production the gas is near the reference.	no
-Lemma 5.6	GasFollowsEuler.burgers_expanding	PROVED	Burgers' equation with a nondecreasing datum.	no
+Lemma 5.2	GasFollowsEuler.macroP_le_velEnt	PROVED	The bound for the macroscopic part by the entropy, for a gas with a finite norm, p > 6: near the reference with a constant that depends only on p and the box, and else with a constant that depends on the bound for the norm.	no
+Lemma 5.3	GasFollowsEuler.good_times	PROVED	At the end of a long enough time interval with little entropy production the gas is near the reference, under the bounds of Proposition 4.3 and for large t₀.	no
+Lemma 5.6	GasFollowsEuler.burgers_expanding	PROVED	Burgers' equation with a smooth nondecreasing datum that is constant on each side of a bounded interval.	no
 Lemma 5.7	GasFollowsEuler.expanding_flow_exists	PROVED	An expanding flow is smooth for all times and turns into rarefaction waves.	no
-Lemma 5.8	GasFollowsEuler.linear_stability	PROVED	Stability of the linearized equation on bounded time intervals, also with a weight in x.	no
-Lemma 5.9, (i)	GasFollowsEuler.homogeneous_relaxation	PROVED	The homogeneous solution exists and converges to its Maxwellian.	no
-Lemma 5.9, (i), last sentence	GasFollowsEuler.homogeneous_near	PROVED	The bound near the Maxwellian.	no
+Lemma 5.8	GasFollowsEuler.linear_stability	PROVED	Stability of the linearized equation on bounded time intervals, also with a weight that varies slowly in x, if the collision frequency is at least ν ⟨v⟩.	no
+Lemma 5.9, (i)	GasFollowsEuler.homogeneous_relaxation	PROVED	The homogeneous solution exists and converges to its Maxwellian, for a mean velocity in the direction of x. For every mean velocity this is LayerAux.hom_gen.	no
+Lemma 5.9, (i), last sentence	GasFollowsEuler.homogeneous_near	PROVED	The bound near the Maxwellian, for a mean velocity in the direction of x.	no
 Section 5.6, Steps 1 to 6	GasFollowsEuler.layer_estimates	PROVED	The initial layer up to the time Λ ε |log ε|.	no
 Cited: Carleman's representation	GasFollowsEuler.carleman_representation	PROVED	In the form of Zhu, (4.1), for the hard-sphere gain term.	no
-Cited: Zhu, Lemma 4.1	GasFollowsEuler.gain_loss	PROVED	The gain term at large velocities is at most a factor below one times the loss term, up to a remainder.	no
-Cited: Bouchut and Desvillettes, Theorem 2.1	GasFollowsEuler.gain_regularity	PROVED	One derivative in L² for hard spheres in dimension three, α = 1.	no
-Cited: Cercignani, Illner and Pulvirenti, Chapter 3	GasFollowsEuler.boltzmann_equation_solutions	PROVED	Measurable solutions of Boltzmann's functional equation and measurable collision invariants.	no
-Cited: Golse, Lions, Perthame and Sentis	GasFollowsEuler.velocity_averaging	PROVED	Velocity averaging for free transport on the line, for bounded functions.	no
-Cited: companion paper, Theorem 2.1	GasFollowsEuler.homogeneous_bound_free	PROVED	Only for solutions that do not depend on x.	no
-Cited: companion paper, Proposition 5.7	GasFollowsEuler.homogeneous_stability	PROVED	Only for solutions that do not depend on x.	no
+Cited: Zhu, Lemma 4.1	GasFollowsEuler.gain_loss	PROVED	⟨v⟩^p times the gain term is at most the norm of F times the sum of (1 − η) times the collision frequency and a remainder from large velocities.	no
+Cited: Bouchut and Desvillettes, Theorem 2.1	GasFollowsEuler.gain_regularity	PROVED	One derivative in L² for hard spheres in dimension three, α = 1, for g ≥ 0 with ∫ (1 + |v|)⁴ g² dv < ∞, stated for differences of translates.	no
+Cited: Cercignani, Illner and Pulvirenti, Chapter 3	GasFollowsEuler.boltzmann_equation_solutions	PROVED	Positive measurable solutions of Boltzmann's functional equation with finite mass and energy are Maxwellians, and measurable collision invariants are the classical ones.	no
+Cited: Golse, Lions, Perthame and Sentis	GasFollowsEuler.velocity_averaging	PROVED	Velocity averaging for free transport on the line, for nonnegative functions with a common bound that converge weakly-*, and continuous test functions of v with compact support.	no
+Cited: companion paper, Theorem 2.1	GasFollowsEuler.homogeneous_bound_free	PROVED	Only for solutions that do not depend on x, with density and temperature one, mean velocity zero and a bound for the entropy at the beginning.	no
+Cited: companion paper, Proposition 5.7	GasFollowsEuler.homogeneous_stability	PROVED	Only for solutions that do not depend on x, with density and temperature one and mean velocity zero, near the Maxwellian at the beginning.	no
 Cited: classical solutions of diagonal systems	GasFollowsEuler.diagonal_global_past	PROVED	Only for the two Riemann invariants of an expanding flow.	no

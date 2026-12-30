@@ -1,22 +1,23 @@
 # Guide to the proof
 
-Theorem numbers as in version 2 of the [paper](https://doi.org/10.5281/zenodo.25790940). The library contains Part I. The results of Part II are not in Lean: Theorems 1.7 to 1.11, Corollary 11.2 and Theorem 12.1. Names are relative to the namespace `GasFollowsEuler`. File names without a path are in the folder `GasFollowsEuler/Steps`. The [claim map](CLAIM_MAP.tsv) lists the single entry points.
+Theorem numbers as in version 2 of the [paper](https://doi.org/10.5281/zenodo.25790940). The library contains the main results of Part I. The results of Part II are not in Lean: Theorems 1.7 to 1.11, Corollary 11.2 and Theorem 12.1. Names are relative to the namespace `GasFollowsEuler`. File names without a path are in the folder `GasFollowsEuler/Steps`. The [claim map](CLAIM_MAP.tsv) lists the single entry points.
 
 ## Start with the statements
 
-[Theorems](GasFollowsEuler/Theorems.lean) has one theorem for each main result of Part I. They have no hypotheses besides the ones in the paper. The notions behind them are in five files:
+[Theorems](GasFollowsEuler/Theorems.lean) has one theorem for each main result of Part I. They have no hypotheses besides the ones in the paper. The notions behind them are in six files:
 
 - [BoltzmannRelaxation/Defs](BoltzmannRelaxation/Defs.lean): velocities `Vec3`, the hard-sphere operator `Q` with the uniform probability measure on the sphere, the Maxwellians, and the weight `ang v` = (1 + |v|²)^(1/2). These are the definitions of the companion paper.
 - [Defs](GasFollowsEuler/Defs.lean): the norm `phaseNorm`, the relative entropy `relEnt`, solutions `IsSolution`, states of the gas, waves without vacuum `RarefactionConnected`, and the centered wave `waveGas`.
-- [Flows](GasFollowsEuler/Flows.lean): smooth flows `IsSmoothFlow`, the data of expanding flows `IsExpandingDatum`, homogeneous solutions `IsHomSolution`, and data far from local equilibrium `IsFarDatum`.
+- [Flows](GasFollowsEuler/Flows.lean): smooth flows `IsSmoothFlow`, the data of expanding flows `IsExpandingDatum` (smooth, constant outside of a bounded interval, with constant entropy, u + 3c and u − 3c do not decrease, and no vacuum), homogeneous solutions `IsHomSolution`, and data far from local equilibrium `IsFarDatum`.
 - [Weak](GasFollowsEuler/Steps/Weak.lean) and [Mirror](GasFollowsEuler/Steps/Mirror.lean): the strength of a wave and the jump for Corollary 1.5, and the gas above a mirror for Corollary 1.6.
+- [Interface](GasFollowsEuler/Interface.lean): the statements use only two definitions of this file, the mean velocity `velU` and the distance `stateDist` of two states.
 
 Some points for the comparison with the paper:
 
-- The norm and the relative entropy have values in [0, ∞]. An infinite value is never replaced by zero. The integrand of the relative entropy is not negative.
+- The norm and the relative entropy have values in [0, ∞]. The integrand of the relative entropy is not negative, since in all statements the second gas is a positive Maxwellian at each point.
 - `IsSolution ε p t₀ I f f₀` asks that Q(f, f) is integrable along almost every free path on each interval [t₀, t], and that f is the integral. This is the same as absolute continuity together with the equation almost everywhere. The exceptional set of paths does not depend on the time.
-- A smooth flow satisfies the three conservation laws at every point of [0, T] × ℝ, with one-sided derivatives at the ends of the time interval.
-- In `IsFarDatum` the map x ↦ F(x, ·) has derivatives of every order in the norm ‖·‖ₚ. The functions `D n` are these derivatives.
+- A smooth flow is twice continuously differentiable, with positive density and temperature, and constant outside of a bounded interval. It satisfies the three conservation laws at every point of [0, T] × ℝ, with one-sided derivatives at the ends of the time interval.
+- In `IsFarDatum` the map x ↦ F(x, ·) has derivatives of every order in the norm ‖·‖ₚ. The functions `D n` are these derivatives, measurable in (x, v). The mean velocity has the direction of x at each point, as in the paper.
 - `RarefactionConnected L R` says that both states have the same entropy and that the speed of sound of the state in the middle is positive and at most the ones of L and R. So the wave of each family may be trivial. The box in Theorem 1.4 contains L, R and the state in the middle.
 - Above the mirror the solutions are defined in [Mirror](GasFollowsEuler/Steps/Mirror.lean) on the half space x > 0. A path that meets the wall continues with the reflected velocity.
 
@@ -24,24 +25,36 @@ Some points for the comparison with the paper:
 
 ## How the proof goes
 
-1. **The reference.** A structure `IsRef` holds the bounds of Lemma 2.2 for a flow in the mass coordinate. The slope of the velocity may have both signs, so the same estimates serve rarefaction waves, smooth flows and expanding flows. [WaveRef](GasFollowsEuler/Steps/WaveRef.lean), [FlowRef](GasFollowsEuler/Steps/FlowRef.lean) and [ExpandingRef](GasFollowsEuler/Steps/ExpandingRef.lean) construct the three references.
-2. **The entropy.** [MassCoord](GasFollowsEuler/Steps/MassCoord.lean) constructs the mass coordinate of a gas that is only a measurable solution. [EntropyCutoff](GasFollowsEuler/Steps/EntropyCutoff.lean) proves the balance of Lemma 2.3. [Pressure](GasFollowsEuler/Steps/Pressure.lean) shows that its macroscopic part has a sign. [Square](GasFollowsEuler/Steps/Square.lean), [CorrCancel](GasFollowsEuler/Steps/CorrCancel.lean) and the files with names that begin with `Err` treat the first correction and all errors. [EntropyBalance](GasFollowsEuler/Steps/EntropyBalance.lean) and [EntropyBound](GasFollowsEuler/Steps/EntropyBound.lean) give Proposition 2.6.
-3. **Entropy production.** [Tail](GasFollowsEuler/Steps/Tail.lean), [LinInverse](GasFollowsEuler/Steps/LinInverse.lean), [Close](GasFollowsEuler/Steps/Close.lean), [Hellinger](GasFollowsEuler/Steps/Hellinger.lean) and [ProdBounds](GasFollowsEuler/Steps/ProdBounds.lean) contain Section 3.
-4. **The norm.** [GasInterval](GasFollowsEuler/Steps/GasInterval.lean), [Strip](GasFollowsEuler/Steps/Strip.lean), [Flux](GasFollowsEuler/Steps/Flux.lean) and [Loss](GasFollowsEuler/Steps/Loss.lean) lead to Proposition 4.3 in [NormBound](GasFollowsEuler/Steps/NormBound.lean).
+1. **The reference.** A structure `IsRef` holds the bounds of Lemma 2.2 that the proofs use, for a flow in the mass coordinate. The slope of the velocity may have both signs, so the same estimates serve rarefaction waves, smooth flows and expanding flows. [WaveRef](GasFollowsEuler/Steps/WaveRef.lean), [FlowRef](GasFollowsEuler/Steps/FlowRef.lean) and [ExpandingRef](GasFollowsEuler/Steps/ExpandingRef.lean) construct the three references.
+2. **The entropy.** [MassCoord](GasFollowsEuler/Steps/MassCoord.lean) constructs the mass coordinate of a gas that is only a measurable solution. [EntropyCutoff](GasFollowsEuler/Steps/EntropyCutoff.lean) proves the balance of Lemma 2.3. [Pressure](GasFollowsEuler/Steps/Pressure.lean) shows that its macroscopic part has a sign. [Square](GasFollowsEuler/Steps/Square.lean), [CorrCancel](GasFollowsEuler/Steps/CorrCancel.lean) and the files with names that begin with `Err` treat the first correction and all errors. [EntropyBalance](GasFollowsEuler/Steps/EntropyBalance.lean) and [EntropyBound](GasFollowsEuler/Steps/EntropyBound.lean) give Proposition 2.6, without the macroscopic term on its left side.
+3. **Entropy production.** [Tail](GasFollowsEuler/Steps/Tail.lean), [LinInverse](GasFollowsEuler/Steps/LinInverse.lean), [Close](GasFollowsEuler/Steps/Close.lean), [Hellinger](GasFollowsEuler/Steps/Hellinger.lean) and [ProdBounds](GasFollowsEuler/Steps/ProdBounds.lean) contain the results of Section 3 that the proofs use.
+4. **The norm.** [GasInterval](GasFollowsEuler/Steps/GasInterval.lean), [Strip](GasFollowsEuler/Steps/Strip.lean), [Flux](GasFollowsEuler/Steps/Flux.lean) and [Loss](GasFollowsEuler/Steps/Loss.lean) lead to Proposition 4.3 in [NormBound](GasFollowsEuler/Steps/NormBound.lean), with a weaker bound in part (i).
 5. **All times.** [LocalExistence](GasFollowsEuler/Steps/LocalExistence.lean), [Restart](GasFollowsEuler/Steps/Restart.lean), [Uniqueness](GasFollowsEuler/Steps/Uniqueness.lean) and [Global](GasFollowsEuler/Steps/Global.lean) give existence and the uniform bound. [Means](GasFollowsEuler/Steps/Means.lean), [Converge](GasFollowsEuler/Steps/Converge.lean) and [Space](GasFollowsEuler/Steps/Space.lean) give the convergence, and [Main](GasFollowsEuler/Steps/Main.lean) combines them to Theorem 1.4.
 6. **Smooth flows.** [GoodTimes](GasFollowsEuler/Steps/GoodTimes.lean), [ScaledFlow](GasFollowsEuler/Steps/ScaledFlow.lean) and [SmoothFlow](GasFollowsEuler/Steps/SmoothFlow.lean) prove Theorem 1.2. [ExpandingFlow](GasFollowsEuler/Steps/ExpandingFlow.lean) and [ExpandingMain](GasFollowsEuler/Steps/ExpandingMain.lean) prove Theorem 1.3 for data with small relative entropy.
 7. **The initial layer.** [LinStability](GasFollowsEuler/Steps/LinStability.lean), [Homogeneous](GasFollowsEuler/Steps/Homogeneous.lean), [LayerEstimates](GasFollowsEuler/Steps/LayerEstimates.lean) and [Layer](GasFollowsEuler/Steps/Layer.lean) prove Theorem 1.1 and the last part of Theorem 1.3.
 
 ## Where the formal proof differs from the printed one
 
-The statements are the printed ones. Some proofs take another way:
+The nine compared statements agree with the paper. Some supporting lemmas have another form than in print, and it is enough for the proofs:
+
+- **Lemma 2.2.** The error 𝗋 has a constant as its bound, and not a multiple of the slope 𝖺. The bounds for its integrals are the printed ones, but their exponent may depend on the box of states. The reference is twice continuously differentiable.
+- **Lemma 2.3.** Only the inequality with the cut-off is stated, and not the equality for smooth solutions. It has two parts, `entropy_cutoff` for the entropy production and `EntAux.entropy_cutoff_nonneg` for the sign of the right side.
+- **Lemma 2.4.** The error in the second part is C (A + 𝗋) e^(−κR²), where A is the bound for the slopes, in print C 𝖺 e^(−cR²). In the first part the error is the quadratic form itself.
+- **Proposition 2.6.** The integral of the macroscopic term 𝖺 𝖯 on the left side is left out. The constants depend on the bound W for the norm, as in print.
+- **Lemma 3.2** is proved only for the two functions in the first correction, with their first derivatives.
+- **Lemma 4.1.** The distance to the centered wave is at most K t^(−1/3), and the integral of its square is bounded.
+- **Proposition 4.3 (i).** The integral of the collision frequency along the free paths is at least log 8 on each time interval of a fixed length T₁. In print the bound is c₃ ⟨v⟩ T′ for all T′ ≥ T₁.
+- **Proposition 4.4.** In place of the bound for the whole integral of the entropy production the statement says that the production in time intervals of a fixed length tends to zero. Uniqueness is proved in [Main](GasFollowsEuler/Steps/Main.lean).
+- **Lemma 5.9 (ii)** is not in the library, because the proof does not need it.
+
+Some proofs take another way:
 
 - **Lemma 3.1.** The bound f ≤ A ⟨v⟩^(−p) + B ⟨v⟩^(−q) is propagated directly, without the iteration in the paper.
 - **Lemma 5.2.** An exact identity for the macroscopic part replaces the Taylor expansion and the compactness argument.
 - **Proposition 4.3.** The flux lemma follows each particle to the time at which it crosses the path. For the strip bound each pair of particles is followed to its meeting time.
 - **Proposition 4.4.** The continuity argument takes steps of a fixed length.
-- **Proposition 4.5.** The proof compares the parameters of the gas at two fixed times and lets the velocity tend to infinity. It needs neither velocity averaging nor weak limits.
-- **Lemma 5.3.** The limits are four travelling waves with different speeds. They vanish at infinity since the entropy is finite, and so they are zero.
+- **Proposition 4.5.** The proof compares the parameters of the gas at two fixed times and lets the velocity tend to infinity. This comparison needs neither velocity averaging nor weak limits.
+- **Lemma 5.3.** The third difference of the logarithm of the quotient, limit by Maxwellian, is a sum of four travelling waves with different speeds. They vanish at infinity since the entropy is finite, and so they are zero.
 - **Proposition 5.5.** The gas is compared directly with the centered wave at the mass coordinate of the gas.
 - **Lemma 5.7.** The equations of an expanding flow are linear in characteristic coordinates. This gives smooth solutions for all times without a cited theorem.
 - **Lemma 5.9.** The convergence follows from the bound for the total entropy production: there is a time interval with little production, and near its end the gas is close to its Maxwellian.
@@ -54,14 +67,14 @@ The statements are the printed ones. Some proofs take another way:
 The paper cites them. The structures `CitedInputs` in [Interface](GasFollowsEuler/Interface.lean) and `CompanionInputs` in [HomInput](GasFollowsEuler/Steps/HomInput.lean) state them, many lemmas take them as an argument, and [Cited](GasFollowsEuler/Steps/Cited.lean) proves both. Some lemmas on the initial layer take `HomogeneousInputs` from [Homogeneous](GasFollowsEuler/Steps/Homogeneous.lean), which `homogeneousInputs_of_companion` derives from `CompanionInputs`. So no final theorem depends on them.
 
 - **Carleman's representation** follows from two changes of variables, u = cos 2ψ on the sphere and polar coordinates in a quarter plane.
-- **Zhu's Lemma 4.1** follows from it with a pointwise inequality of Young.
-- **The regularity of the gain term**: it is a superposition of spherical means, and a spherical mean of the radius r gains one derivative in L² with the constant 1/r.
+- **Zhu's Lemma 4.1**, a bound for the gain term in the weighted norm, follows from it with a pointwise inequality of Young.
+- **The regularity of the gain term**: it is a superposition of spherical means, and for functions in L¹ ∩ L² a spherical mean of the radius r > 0 gains one derivative in L² with the constant 1/r.
 - **Collision invariants**: second differences of a measurable invariant are constant almost everywhere.
 - **Velocity averaging** for bounded functions on the line has a short proof in L² without the Fourier transform.
-- **The bound for homogeneous solutions** needs only the conservation laws and the entropy at one time. It uses neither time windows nor results on the circle.
+- **The bound for homogeneous solutions** needs only the conservation laws and the entropy at one time, and no time windows. The balance of the entropy comes from the companion library, for solutions on the circle that do not depend on x.
 - **Stability near a Maxwellian** follows from the spectral gap, which the companion library proves.
 
-The files of the companion paper in the folder `BoltzmannRelaxation` contain the collision operator, its basic estimates, the balance of the entropy, the spectral gap, and lemmas on solutions that are periodic in x. Only declarations that the results above need are enclosed. Theorem numbers in the comments of this folder are the ones of the companion paper.
+The files of the companion paper in the folder `BoltzmannRelaxation` contain the collision operator, its basic estimates, the balance of the entropy, the spectral gap, and lemmas on solutions that are periodic in x. The folder is reduced to the declarations that the results above need, and a few definitions beside them. Theorem numbers in the comments of this folder are the ones of the companion paper.
 
 ## Reading the checks
 
