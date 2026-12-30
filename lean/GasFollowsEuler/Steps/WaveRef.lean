@@ -26,7 +26,7 @@ noncomputable def massWave (L R : State) (η : ℝ) : State :=
   isentropic L (c₁ + c₃ - midSound L R) (L.u + 3 * (L.sound - c₁) + 3 * (c₃ - midSound L R))
 
 /-- **Lemmas 2.2 and 4.1.** For all rarefaction waves whose states, also the one in the middle, lie in a box, there is
-for every late time `t₀` a smooth reference with the bounds of Lemma 2.2, with constants that depend only on the box and
+for every late time `t₀` a smooth reference with the bounds of Lemma 2.2 (the bound for `r` is a constant), with constants that depend only on the box and
 on `l₀`, and it is close to the centered wave. For two waves the point `y = 0` lies between them, and there the velocity
 of the reference is close to the one of the centered wave. -/
 theorem exists_reference {m B l₀ : ℝ} (hm : 0 < m) (hm1 : m ≤ 1) (hB : 1 ≤ B) (hl₀ : 1 < l₀) :

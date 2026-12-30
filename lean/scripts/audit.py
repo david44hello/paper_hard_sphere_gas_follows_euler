@@ -19,7 +19,7 @@ def require(ok, reason):
 def targets():
     config = json.loads((ROOT / "comparator.json").read_text())
     names = config["theorem_names"]
-    require(len(set(names)) == len(names) == 9, "Expected nine distinct targets")
+    require(len(set(names)) == len(names) == 16, "Expected sixteen distinct targets")
     require(set(config["permitted_axioms"]) == FOUNDATIONS, "Unexpected axiom policy")
     return names
 

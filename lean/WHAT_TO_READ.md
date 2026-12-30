@@ -1,15 +1,16 @@
 # Guide to the proof
 
-Theorem numbers as in version 2 of the [paper](https://doi.org/10.5281/zenodo.25790940). The library contains the main results of Part I. The results of Part II are not in Lean: Theorems 1.7 to 1.11, Corollary 11.2 and Theorem 12.1. Names are relative to the namespace `GasFollowsEuler`. File names without a path are in the folder `GasFollowsEuler/Steps`. The [claim map](CLAIM_MAP.tsv) lists the single entry points.
+Theorem numbers as in version 2 of the [paper](https://doi.org/10.5281/zenodo.25790940). The library contains the main results of Part I, and from Part II Theorems 1.10 and 1.11 and Corollary 11.2. Theorems 1.7, 1.8, 1.9 and 12.1 are not in Lean. Names are relative to the namespace `GasFollowsEuler`. File names without a path are in the folder `GasFollowsEuler/Steps`. The [claim map](CLAIM_MAP.tsv) lists the single entry points.
 
 ## Start with the statements
 
-[Theorems](GasFollowsEuler/Theorems.lean) has one theorem for each main result of Part I. They have no hypotheses besides the ones in the paper. The notions behind them are in six files:
+[Theorems](GasFollowsEuler/Theorems.lean) has the main results, first the ones of Part I and then the three of Part II. They have no hypotheses besides the ones in the paper. The notions behind them are in seven files:
 
 - [BoltzmannRelaxation/Defs](BoltzmannRelaxation/Defs.lean): velocities `Vec3`, the hard-sphere operator `Q` with the uniform probability measure on the sphere, the Maxwellians, and the weight `ang v` = (1 + |v|²)^(1/2). These are the definitions of the companion paper.
 - [Defs](GasFollowsEuler/Defs.lean): the norm `phaseNorm`, the relative entropy `relEnt`, solutions `IsSolution`, states of the gas, waves without vacuum `RarefactionConnected`, and the centered wave `waveGas`.
 - [Flows](GasFollowsEuler/Flows.lean): smooth flows `IsSmoothFlow`, the data of expanding flows `IsExpandingDatum` (smooth, constant outside of a bounded interval, with constant entropy, u + 3c and u − 3c do not decrease, and no vacuum), homogeneous solutions `IsHomSolution`, and data far from local equilibrium `IsFarDatum`.
 - [Weak](GasFollowsEuler/Steps/Weak.lean) and [Mirror](GasFollowsEuler/Steps/Mirror.lean): the strength of a wave and the jump for Corollary 1.5, and the gas above a mirror for Corollary 1.6.
+- [TwoDefs](GasFollowsEuler/Steps/TwoDefs.lean): the wave `agedGas` of the age t, which is the jump for t = 0, and solutions above a mirror with the mean free path ε.
 - [Interface](GasFollowsEuler/Interface.lean): the statements use only two definitions of this file, the mean velocity `velU` and the distance `stateDist` of two states.
 
 Some points for the comparison with the paper:
@@ -32,10 +33,11 @@ Some points for the comparison with the paper:
 5. **All times.** [LocalExistence](GasFollowsEuler/Steps/LocalExistence.lean), [Restart](GasFollowsEuler/Steps/Restart.lean), [Uniqueness](GasFollowsEuler/Steps/Uniqueness.lean) and [Global](GasFollowsEuler/Steps/Global.lean) give existence and the uniform bound. [Means](GasFollowsEuler/Steps/Means.lean), [Converge](GasFollowsEuler/Steps/Converge.lean) and [Space](GasFollowsEuler/Steps/Space.lean) give the convergence, and [Main](GasFollowsEuler/Steps/Main.lean) combines them to Theorem 1.4.
 6. **Smooth flows.** [GoodTimes](GasFollowsEuler/Steps/GoodTimes.lean), [ScaledFlow](GasFollowsEuler/Steps/ScaledFlow.lean) and [SmoothFlow](GasFollowsEuler/Steps/SmoothFlow.lean) prove Theorem 1.2. [ExpandingFlow](GasFollowsEuler/Steps/ExpandingFlow.lean) and [ExpandingMain](GasFollowsEuler/Steps/ExpandingMain.lean) prove Theorem 1.3 for data with small relative entropy.
 7. **The initial layer.** [LinStability](GasFollowsEuler/Steps/LinStability.lean), [Homogeneous](GasFollowsEuler/Steps/Homogeneous.lean), [LayerEstimates](GasFollowsEuler/Steps/LayerEstimates.lean) and [Layer](GasFollowsEuler/Steps/Layer.lean) prove Theorem 1.1 and the last part of Theorem 1.3.
+8. **Finite entropy is enough** (Theorems 1.10 and 1.11). In this part no constant in the bound for the entropy depends on the norm of the gas. [TwoBulk](GasFollowsEuler/Steps/TwoBulk.lean) measures the velocities in units of the smallest ball with three quarters of the mass. [TwoTail](GasFollowsEuler/Steps/TwoTail.lean), [TwoSpike](GasFollowsEuler/Steps/TwoSpike.lean), [TwoFluxBound](GasFollowsEuler/Steps/TwoFluxBound.lean), [TwoClose](GasFollowsEuler/Steps/TwoClose.lean), [TwoBig](GasFollowsEuler/Steps/TwoBig.lean) and [TwoNear](GasFollowsEuler/Steps/TwoNear.lean) contain Sections 7.2 to 7.5: what the entropy production controls in these units. [TwoRef](GasFollowsEuler/Steps/TwoRef.lean), [TwoWaveRef](GasFollowsEuler/Steps/TwoWaveRef.lean), [TwoExpRef](GasFollowsEuler/Steps/TwoExpRef.lean) and [TwoStart](GasFollowsEuler/Steps/TwoStart.lean) treat the references of Section 9, whose errors are small for small ε at every age. [TwoPress](GasFollowsEuler/Steps/TwoPress.lean) and [TwoPoint](GasFollowsEuler/Steps/TwoPoint.lean) prove the bounds of Section 10 at one point, with the three cases in [TwoPointMuch](GasFollowsEuler/Steps/TwoPointMuch.lean), [TwoPointFar](GasFollowsEuler/Steps/TwoPointFar.lean) and [TwoPointNear](GasFollowsEuler/Steps/TwoPointNear.lean), and [TwoBalance](GasFollowsEuler/Steps/TwoBalance.lean) integrates them. [TwoNorm](GasFollowsEuler/Steps/TwoNorm.lean) and [TwoExist](GasFollowsEuler/Steps/TwoExist.lean) give the bound for the norm and the existence. [TwoAge](GasFollowsEuler/Steps/TwoAge.lean) proves Theorem 1.10, [TwoLimit](GasFollowsEuler/Steps/TwoLimit.lean) Theorem 1.11, and [TwoMirror](GasFollowsEuler/Steps/TwoMirror.lean) Corollary 11.2.
 
 ## Where the formal proof differs from the printed one
 
-The nine compared statements agree with the paper. Some supporting lemmas have another form than in print, and it is enough for the proofs:
+The sixteen compared statements agree with the paper. Some supporting lemmas have another form than in print, and it is enough for the proofs:
 
 - **Lemma 2.2.** The error 𝗋 has a constant as its bound, and not a multiple of the slope 𝖺. The bounds for its integrals are the printed ones, but their exponent may depend on the box of states. The reference is twice continuously differentiable.
 - **Lemma 2.3.** Only the inequality with the cut-off is stated, and not the equality for smooth solutions. It has two parts, `entropy_cutoff` for the entropy production and `EntAux.entropy_cutoff_nonneg` for the sign of the right side.
@@ -46,6 +48,7 @@ The nine compared statements agree with the paper. Some supporting lemmas have a
 - **Proposition 4.3 (i).** The integral of the collision frequency along the free paths is at least log 8 on each time interval of a fixed length T₁. In print the bound is c₃ ⟨v⟩ T′ for all T′ ≥ T₁.
 - **Proposition 4.4.** In place of the bound for the whole integral of the entropy production the statement says that the production in time intervals of a fixed length tends to zero. Uniqueness is proved in [Main](GasFollowsEuler/Steps/Main.lean).
 - **Lemma 5.9 (ii)** is not in the library, because the proof does not need it.
+- **Lemma 10.1 (i).** The bound for p_* is a step in the proof and not a part of the statement.
 
 Some proofs take another way:
 
@@ -61,6 +64,8 @@ Some proofs take another way:
 - **Theorem 1.1, the initial layer.** Finite differences in x take the place of derivatives, and the gas is compared with homogeneous solutions that are frozen at a point. So local conservation laws are not needed. A bound that improves along the free paths replaces the splitting in Step 4, and differences of homogeneous solutions near the Maxwellian replace the linear estimate of Lemma 5.9 (ii).
 - **Theorem 1.3, data far from local equilibrium.** The flow starts again at the end of the layer. Its states at two times that differ by the length of the layer are compared.
 - **Uniqueness of the flow in Theorem 1.3.** By Theorem 1.2 one and the same gas is near both flows for every small ε.
+- **Section 10, the radius.** The paper takes R = A^(−b) with A = min {ε, 1/t}, which has a corner at t = 1/ε. The library takes R = (1/ε + t)^b. It is smooth and lies between A^(−b) and 2^b A^(−b).
+- **Section 10, Case 2.** The two subcases are divided at fixed large bounds for the density and the pressure of the bulk, and not at a small distance from the wave.
 
 ## Results of the literature that are proved here
 
@@ -78,8 +83,8 @@ The files of the companion paper in the folder `BoltzmannRelaxation` contain the
 
 ## Reading the checks
 
-The comments above the theorems summarize them. Read the declaration for the exact quantifiers. The statement file [RegistryChallenge](RegistryChallenge.lean) and the six files of definitions in the folder of the same name import only Mathlib and each other. They repeat the definitions that the nine statements need, in the order in which the library has them. Comparator checks that the nine proved declarations match it. Lean checks the proofs and reports the axioms behind them, which are Lean's three standard axioms. Whether the Lean statements say the same as the paper is a question that a reader has to answer from the definitions.
+The comments above the theorems summarize them. Read the declaration for the exact quantifiers. The statement file [RegistryChallenge](RegistryChallenge.lean) and the seven files of definitions in the folder of the same name import only Mathlib and each other. They repeat the definitions that the sixteen statements need, in the order in which the library has them. Comparator checks that the sixteen proved declarations match it. Lean checks the proofs and reports the axioms behind them, which are Lean's three standard axioms. Whether the Lean statements say the same as the paper is a question that a reader has to answer from the definitions.
 
-The library uses Lean 4.37.1 and Mathlib v4.37.1. The command in the [README](README.md) includes the comparison. In addition, nanoda checked the exported proofs of the nine results.
+The library uses Lean 4.37.1 and Mathlib v4.37.1. The command in the [README](README.md) includes the comparison. In addition, nanoda checked the exported proofs of the sixteen results.
 
 Copyright (C) Dave Goel 2026–now. All rights reserved.

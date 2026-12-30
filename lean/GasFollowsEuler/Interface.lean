@@ -42,7 +42,7 @@ def GLPSLine : Prop :=
           ENNReal.ofReal |∫ v : Vec3, (gn n q.1 (q.2, v) - G q.1 (q.2, v)) * φ v|)
         Filter.atTop (nhds 0)
 
-/-- The published theorems of others that the proofs use: Zhu's form of Carleman's representation and his bound for the
+/-- The published theorems of others that the proofs use: Zhu's form of Carleman's representation and Zhu's bound for the
 gain term, the regularity of the gain term (Bouchut and Desvillettes), the characterization of Maxwellians and of
 collision invariants (Cercignani, Illner and Pulvirenti), and velocity averaging. -/
 structure CitedInputs : Prop where

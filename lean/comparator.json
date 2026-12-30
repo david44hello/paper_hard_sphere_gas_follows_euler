@@ -10,7 +10,14 @@
     "GasFollowsEuler.Results.proposition_5_5",
     "GasFollowsEuler.Results.corollary_1_5",
     "GasFollowsEuler.Results.corollary_1_6",
-    "GasFollowsEuler.Results.corollary_1_6_slow"
+    "GasFollowsEuler.Results.corollary_1_6_slow",
+    "GasFollowsEuler.Results.theorem_1_10",
+    "GasFollowsEuler.Results.theorem_1_10_norm",
+    "GasFollowsEuler.Results.theorem_1_11_waves",
+    "GasFollowsEuler.Results.theorem_1_11_flow",
+    "GasFollowsEuler.Results.corollary_11_2_mirror",
+    "GasFollowsEuler.Results.corollary_11_2_waves",
+    "GasFollowsEuler.Results.corollary_11_2_flow"
   ],
   "definition_names": [],
   "permitted_axioms": [

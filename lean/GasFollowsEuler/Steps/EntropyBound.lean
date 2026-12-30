@@ -68,8 +68,8 @@ private lemma gronwall_small {s T : ℝ} {u Φ g : ℝ → ℝ≥0∞} {E₀ : �
     congr 1; ring
   rw [e1, e2]; ring
 
-/-- **Proposition 2.6:** for an expanding reference the entropy stays bounded, and the bound does not depend on the bound
-`W` for the norm if `t₀` is large. -/
+/-- **Proposition 2.6:** for an expanding reference the entropy grows at most by the factor `1 + C t₀^{-α}` and the summand
+`C t₀^{-α}`. Here `C` and the smallest `t₀` depend on the bound `W` for the norm. The macroscopic term of the print is left out. -/
 theorem entropy_bound (H : CitedInputs) {p : ℝ} (hp : 6 < p) :
     ∃ l₁ > (1 : ℝ), ∀ c : RefConst, c.Good → c.l₀ ≤ l₁ → ∀ χ₁ χ₄ : Vec3 → ℝ,
       IsLinSolution (growthExp (min p 13)) zeta₁ χ₁ → IsLinSolution (growthExp (min p 13)) zeta₄ χ₄ →

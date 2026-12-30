@@ -7,11 +7,12 @@ public import RegistryChallenge.Velocity
 public import RegistryChallenge.Flows
 public import RegistryChallenge.Jump
 public import RegistryChallenge.Mirror
+public import RegistryChallenge.Aged
 
 @[expose] public section
 set_option autoImplicit false
 
-/-! The statements of the nine compared theorems. The definitions are in the folder RegistryChallenge. -/
+/-! The statements of the sixteen compared theorems. The definitions are in the folder RegistryChallenge. -/
 
 namespace GasFollowsEuler.Results
 
@@ -147,6 +148,95 @@ theorem proposition_5_5 {p m B : ℝ} (hp : 6 < p) (hm : 0 < m) :
             relEnt (f t) (waveGas L R t) ≤ ENNReal.ofReal (C * (h + 1)) ∧
             ∀ K' ≥ (1 : ℝ), ∫⁻ z in Icc (-(K' * t)) (K' * t) ×ˢ (univ : Set Vec3), ENNReal.ofReal |f t z - waveGas L R t z| ≤
               ENNReal.ofReal (C * ((h + 1) * K' * t) ^ (1 / 2 : ℝ)) := by
+  sorry
+
+/-- **Theorem 1.10.** Rarefaction waves of any strength and of any age `t₀ ≥ 0` absorb every disturbance with a finite norm and a
+finite entropy. For `t₀ = 0` the wave is the jump. The constant in the bound for the entropy depends only on a compact set (a
+box) that contains the states of the waves. -/
+theorem theorem_1_10 {m B : ℝ} (hm : 0 < m) :
+    ∃ C : ℝ, ∀ L R : State, RarefactionConnected L R → L.InBox m B → R.InBox m B → (midState L R).InBox m B →
+      ∀ p > (6 : ℝ), ∀ t₀ ≥ (0 : ℝ), ∀ f₀ : Phase → ℝ, Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+        phaseNorm p f₀ < ⊤ → relEnt f₀ (agedGas L R t₀) < ⊤ →
+          ∃ f : ℝ → Phase → ℝ, IsSolution 1 p t₀ (Ici t₀) f f₀ ∧
+            (∀ g : ℝ → Phase → ℝ, IsSolution 1 p t₀ (Ici t₀) g f₀ → ∀ t ≥ t₀, g t =ᵐ[volume] f t) ∧
+            (∃ W : ℝ, ∀ t ≥ t₀, phaseNorm p (f t) ≤ ENNReal.ofReal W) ∧
+            Tendsto (fun t => phaseNorm p (fun z => f t z - waveGas L R t z)) atTop (𝓝 0) ∧
+            ∀ t ≥ t₀, 0 < t → relEnt (f t) (waveGas L R t) ≤
+              ENNReal.ofReal C * (relEnt f₀ (agedGas L R t₀) + 1) := by
+  sorry
+
+/-- The remark after **Theorem 1.10**: the bound for the norm of the solution depends only on `p`, on the compact set (a box) and on
+bounds for the norm and for the entropy of the datum, but not on the age `t₀`. -/
+theorem theorem_1_10_norm {p m B : ℝ} (hp : 6 < p) (hm : 0 < m) (P h : ℝ) :
+    ∃ W : ℝ, ∀ L R : State, RarefactionConnected L R → L.InBox m B → R.InBox m B → (midState L R).InBox m B →
+      ∀ t₀ ≥ (0 : ℝ), ∀ (f : ℝ → Phase → ℝ) (f₀ : Phase → ℝ), Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+        phaseNorm p f₀ ≤ ENNReal.ofReal P → relEnt f₀ (agedGas L R t₀) ≤ ENNReal.ofReal h →
+          IsSolution 1 p t₀ (Ici t₀) f f₀ → ∀ t ≥ t₀, phaseNorm p (f t) ≤ ENNReal.ofReal W := by
+  sorry
+
+/-- **Theorem 1.11** for the rarefaction waves that start from a jump. The bound holds for all times, and the constant depends only
+on a compact set (a box) that contains the states of the waves. -/
+theorem theorem_1_11_waves {m B : ℝ} (hm : 0 < m) :
+    ∃ C : ℝ, ∀ L R : State, RarefactionConnected L R → L.InBox m B → R.InBox m B → (midState L R).InBox m B →
+      ∀ p > (6 : ℝ), ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ f₀ : Phase → ℝ, Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+        phaseNorm p f₀ < ⊤ → relEnt f₀ (agedGas L R 0) < ⊤ →
+          ∃ f : ℝ → Phase → ℝ, IsSolution ε p 0 (Ici 0) f f₀ ∧
+            (∀ g : ℝ → Phase → ℝ, IsSolution ε p 0 (Ici 0) g f₀ → ∀ t ≥ 0, g t =ᵐ[volume] f t) ∧
+            ∀ t ≥ 0, relEnt (f t) (agedGas L R t) ≤
+              ENNReal.ofReal C * (relEnt f₀ (agedGas L R 0) + ENNReal.ofReal ε) := by
+  sorry
+
+/-- **Theorem 1.11** for an expanding flow `U`. By Theorem 1.3 there is exactly one such flow for each datum `U 0`. The constant
+depends only on the flow. -/
+theorem theorem_1_11_flow {L₀ : ℝ} {U : ℝ → ℝ → State} (hS : IsExpandingDatum L₀ (U 0))
+    (hU : ∀ T > 0, ∃ L : ℝ, IsSmoothFlow T L U) :
+    ∃ C : ℝ, ∀ p > (6 : ℝ), ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ f₀ : Phase → ℝ, Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+      phaseNorm p f₀ < ⊤ → relEnt f₀ (flowGas U 0) < ⊤ →
+        ∃ f : ℝ → Phase → ℝ, IsSolution ε p 0 (Ici 0) f f₀ ∧
+          (∀ g : ℝ → Phase → ℝ, IsSolution ε p 0 (Ici 0) g f₀ → ∀ t ≥ 0, g t =ᵐ[volume] f t) ∧
+          ∀ t ≥ 0, relEnt (f t) (flowGas U t) ≤
+            ENNReal.ofReal C * (relEnt f₀ (flowGas U 0) + ENNReal.ofReal ε) := by
+  sorry
+
+/-- **Corollary 11.2 (i).** A gas that flows away from a mirror, `0 < u₊ < 3 c₊`: first Theorem 1.10, then the part of Theorem 1.11
+on the waves. Above the mirror the jump `agedGas S.mirror S 0` is the Maxwellian `M₊` of the gas far away. -/
+theorem corollary_11_2_mirror {m B : ℝ} (hm : 0 < m) :
+    ∃ C : ℝ, ∀ S : State, S.InBox m B → (midState S.mirror S).InBox m B → 0 < S.u → S.u < 3 * S.sound →
+      (∀ p > (6 : ℝ), ∀ t₀ ≥ (0 : ℝ), ∀ f₀ : Phase → ℝ, Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+        mirrorNorm p f₀ < ⊤ → mirrorEnt f₀ (agedGas S.mirror S t₀) < ⊤ →
+          ∃ f : ℝ → Phase → ℝ, IsMirrorSolutionEps 1 p t₀ f f₀ ∧
+            (∀ g : ℝ → Phase → ℝ, IsMirrorSolutionEps 1 p t₀ g f₀ →
+              ∀ t ≥ t₀, g t =ᵐ[volume.restrict aboveMirror] f t) ∧
+            (∃ W : ℝ, ∀ t ≥ t₀, mirrorNorm p (f t) ≤ ENNReal.ofReal W) ∧
+            Tendsto (fun t => mirrorNorm p (fun z => f t z - waveGas S.mirror S t z)) atTop (𝓝 0) ∧
+            ∀ t ≥ t₀, 0 < t → mirrorEnt (f t) (waveGas S.mirror S t) ≤
+              ENNReal.ofReal C * (mirrorEnt f₀ (agedGas S.mirror S t₀) + 1)) ∧
+      ∀ p > (6 : ℝ), ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ f₀ : Phase → ℝ, Measurable f₀ → (∀ z, 0 ≤ f₀ z) →
+        mirrorNorm p f₀ < ⊤ → mirrorEnt f₀ (fun z => S.gas z.2) < ⊤ →
+          ∃ f : ℝ → Phase → ℝ, IsMirrorSolutionEps ε p 0 f f₀ ∧
+            (∀ g : ℝ → Phase → ℝ, IsMirrorSolutionEps ε p 0 g f₀ →
+              ∀ t ≥ 0, g t =ᵐ[volume.restrict aboveMirror] f t) ∧
+            ∀ t ≥ 0, mirrorEnt (f t) (agedGas S.mirror S t) ≤
+              ENNReal.ofReal C * (mirrorEnt f₀ (fun z => S.gas z.2) + ENNReal.ofReal ε) := by
+  sorry
+
+/-- **Corollary 11.2 (ii)** for the rarefaction waves: every solution in Theorem 1.11 is bounded in `‖·‖_p` for all times and
+converges to the wave, uniformly in `x`. -/
+theorem corollary_11_2_waves {p ε : ℝ} (hp : 6 < p) (hε : ε ∈ Ioc (0 : ℝ) 1) {L R : State}
+    (hLR : RarefactionConnected L R) {f : ℝ → Phase → ℝ} {f₀ : Phase → ℝ} (hm : Measurable f₀) (h0 : ∀ z, 0 ≤ f₀ z)
+    (hn : phaseNorm p f₀ < ⊤) (he : relEnt f₀ (agedGas L R 0) < ⊤) (hf : IsSolution ε p 0 (Ici 0) f f₀) :
+    (∃ W : ℝ, ∀ t ≥ 0, phaseNorm p (f t) ≤ ENNReal.ofReal W) ∧
+      Tendsto (fun t => phaseNorm p (fun z => f t z - waveGas L R t z)) atTop (𝓝 0) := by
+  sorry
+
+/-- **Corollary 11.2 (ii)** for an expanding flow: every solution in Theorem 1.11 is bounded in `‖·‖_p` for all times and converges to
+the flow, uniformly in `x`. -/
+theorem corollary_11_2_flow {p ε L₀ : ℝ} (hp : 6 < p) (hε : ε ∈ Ioc (0 : ℝ) 1) {U : ℝ → ℝ → State}
+    (hS : IsExpandingDatum L₀ (U 0)) (hU : ∀ T > 0, ∃ L : ℝ, IsSmoothFlow T L U) {f : ℝ → Phase → ℝ} {f₀ : Phase → ℝ}
+    (hm : Measurable f₀) (h0 : ∀ z, 0 ≤ f₀ z) (hn : phaseNorm p f₀ < ⊤) (he : relEnt f₀ (flowGas U 0) < ⊤)
+    (hf : IsSolution ε p 0 (Ici 0) f f₀) :
+    (∃ W : ℝ, ∀ t ≥ 0, phaseNorm p (f t) ≤ ENNReal.ofReal W) ∧
+      Tendsto (fun t => phaseNorm p (fun z => f t z - flowGas U t z)) atTop (𝓝 0) := by
   sorry
 
 end GasFollowsEuler.Results

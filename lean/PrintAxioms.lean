@@ -20,3 +20,17 @@ import GasFollowsEuler
 #print axioms GasFollowsEuler.Results.corollary_1_6
 #check @GasFollowsEuler.Results.corollary_1_6_slow
 #print axioms GasFollowsEuler.Results.corollary_1_6_slow
+#check @GasFollowsEuler.Results.theorem_1_10
+#print axioms GasFollowsEuler.Results.theorem_1_10
+#check @GasFollowsEuler.Results.theorem_1_10_norm
+#print axioms GasFollowsEuler.Results.theorem_1_10_norm
+#check @GasFollowsEuler.Results.theorem_1_11_waves
+#print axioms GasFollowsEuler.Results.theorem_1_11_waves
+#check @GasFollowsEuler.Results.theorem_1_11_flow
+#print axioms GasFollowsEuler.Results.theorem_1_11_flow
+#check @GasFollowsEuler.Results.corollary_11_2_mirror
+#print axioms GasFollowsEuler.Results.corollary_11_2_mirror
+#check @GasFollowsEuler.Results.corollary_11_2_waves
+#print axioms GasFollowsEuler.Results.corollary_11_2_waves
+#check @GasFollowsEuler.Results.corollary_11_2_flow
+#print axioms GasFollowsEuler.Results.corollary_11_2_flow

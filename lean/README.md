@@ -1,13 +1,13 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-The main results of Part I of the paper are proved, Theorems 1.1 to 1.4 and Corollaries 1.5 and 1.6. Some supporting statements have a narrower form in Lean, which is enough for these proofs: Lemmas 2.2, 2.3, 2.4, 3.2 and 4.1 and Propositions 2.6, 4.3 (i) and 4.4. Lemma 5.9 (ii) is not in the library. The [guide](WHAT_TO_READ.md) gives the details. No result of others is assumed, and there are no custom Lean axioms. The results of Part II are not in Lean: Theorems 1.7 to 1.11, Corollary 11.2 and Theorem 12.1.
+The main results of Part I of the paper are proved, Theorems 1.1 to 1.4 and Corollaries 1.5 and 1.6, and from Part II Theorems 1.10 and 1.11 and Corollary 11.2. Some supporting statements have a narrower form in Lean, which is enough for these proofs: Lemmas 2.2, 2.3, 2.4, 3.2, 4.1 and 10.1 (i) and Propositions 2.6, 4.3 (i) and 4.4. Lemma 5.9 (ii) is not in the library. The [guide](WHAT_TO_READ.md) gives the details. No result of others is assumed, and there are no custom Lean axioms. Theorems 1.7, 1.8, 1.9 and 12.1 are not in Lean.
 
 | Check | What it tells the reader | Result |
 |---|---|---|
 | Lean 4 | The proof library builds and its terms pass Lean's kernel. | Passed |
-| nanoda | An independent checker verified the exported proofs of the nine compared theorems. | Passed |
-| Comparator | All nine compared theorems match the stated Lean declarations in `RegistryChallenge.lean`. | Passed |
+| nanoda | An independent checker verified the exported proofs of the sixteen compared theorems. | Passed |
+| Comparator | All sixteen compared theorems match the stated Lean declarations in `RegistryChallenge.lean`. | Passed |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hard_sphere_gas_follows_euler/
 <!-- LIVE-LINKS-END -->
@@ -26,7 +26,7 @@ This proof uses the enclosed definitions and lemmas from our companion paper [*H
 
 The gas consists of hard spheres. Its state depends on one space variable x ∈ ℝ, on the time and on the velocity v ∈ ℝ³. The norm ‖g‖ₚ is the essential supremum of (1 + |v|²)^(p/2) |g|, always with p > 6, and H(f | g) is the relative entropy. A solution is nonnegative and measurable, bounded in this norm on bounded time intervals, and along almost every free path it is the integral of its derivative. Equality of solutions is equality almost everywhere. All data are measurable and nonnegative.
 
-The nine declarations below have the prefix `GasFollowsEuler.Results`. The independent [statement file](RegistryChallenge.lean) has nine open proof bodies, and the six short files in [RegistryChallenge](RegistryChallenge) repeat the definitions that it needs. None of them imports the proof library. The [solution](RegistrySolution.lean) imports their proofs.
+The sixteen declarations below have the prefix `GasFollowsEuler.Results`. The independent [statement file](RegistryChallenge.lean) has sixteen open proof bodies, and the seven short files in [RegistryChallenge](RegistryChallenge) repeat the definitions that it needs. None of them imports the proof library. The [solution](RegistrySolution.lean) imports their proofs.
 
 | Printed result | Lean declaration | Conclusion |
 |---|---|---|
@@ -39,22 +39,26 @@ The nine declarations below have the prefix `GasFollowsEuler.Results`. The indep
 | Corollary 1.5 | `corollary_1_5` | A weak wave need not be old. It may start from a jump. |
 | Corollary 1.6 | `corollary_1_6` | Theorem 1.4 for a gas that flows away from a mirror, 0 < u₊ < 3 c₊. |
 | Corollary 1.6 | `corollary_1_6_slow` | Corollary 1.5 above the mirror, if the gas far away flows slowly. |
+| Theorem 1.10 | `theorem_1_10` | A rarefaction wave of any strength without vacuum and of any age t₀ ≥ 0, also the jump itself, absorbs every disturbance with finite norm ‖·‖ₚ and finite relative entropy H₀. There is exactly one solution for all later times, it is bounded in ‖·‖ₚ, and it converges to the wave uniformly in x. Its entropy relative to the wave is at most C (H₀ + 1), and C depends only on a box of states that contains the wave. |
+| The remark after Theorem 1.10 | `theorem_1_10_norm` | The bound for the norm depends only on p, the box and bounds for the norm and the entropy of the datum, not on the age. |
+| Theorem 1.11 | `theorem_1_11_waves` | Let a wave start from a jump, and let 0 < ε ≤ 1. For every datum with finite norm and finite relative entropy H₀ there is exactly one solution for t ≥ 0, and its entropy relative to the wave is at most C (H₀ + ε) at all times. |
+| Theorem 1.11 | `theorem_1_11_flow` | The same for an expanding flow. |
+| Corollary 11.2 (i) | `corollary_11_2_mirror` | Theorem 1.10, and Theorem 1.11 for waves, for a gas that flows away from a mirror, 0 < u₊ < 3 c₊. |
+| Corollary 11.2 (ii) | `corollary_11_2_waves` | Every solution in Theorem 1.11 is bounded in ‖·‖ₚ for all times and converges to the wave, uniformly in x. |
+| Corollary 11.2 (ii) | `corollary_11_2_flow` | The same for an expanding flow. |
 
 ## What is not in Lean
 
-Part II of the paper, "Small entropy is enough", was added in version 2. This library does not contain its results:
+Part II of the paper, "Small entropy is enough", was added in version 2. This library does not contain four of its results:
 
 - Theorem 1.7: the entropy relative to a smooth flow for all data with finite norm and finite entropy, and its exact order,
 - Theorem 1.8: flows with contact discontinuities,
 - Theorem 1.9: Riemann problems without shocks for all times,
-- Theorem 1.10: rarefaction waves of every age,
-- Theorem 1.11: the limit for all times to rarefaction waves and expanding flows,
-- Corollary 11.2: Theorem 1.10 and the part of Theorem 1.11 on waves for a gas above a mirror, and the convergence in the norm for all solutions near an expanding flow,
 - Theorem 12.1: more on Riemann problems, with the place of the contact discontinuity.
 
 ## Mathematical inputs
 
-There are none besides Lean's three standard axioms and Mathlib. Part I of the paper cites results from the literature. They are proved here as well:
+There are none besides Lean's three standard axioms and Mathlib. The paper cites results from the literature. They are proved here as well:
 
 - Carleman's representation of the gain term, in the form of [Zhu](https://arxiv.org/abs/2612.02164), and Zhu's bound for the gain term in the weighted norm, which has a factor below one in front of the collision frequency, up to a remainder ([CitedCarleman](GasFollowsEuler/Steps/CitedCarleman.lean), [CitedGainLoss](GasFollowsEuler/Steps/CitedGainLoss.lean)),
 - the gain term gains one derivative in L², for g ≥ 0 with ∫ (1 + |v|)⁴ g² dv < ∞, from Bouchut and Desvillettes ([CitedRegularity](GasFollowsEuler/Steps/CitedRegularity.lean)),
@@ -67,7 +71,7 @@ Some proofs differ from the printed ones, and some supporting lemmas are proved 
 
 [Examples](GasFollowsEuler/Steps/Examples.lean) contains concrete objects that satisfy the hypotheses: a wave between two different states, a disturbance with a vacuum, a flow that is not constant, the datum of an expanding flow, and a gas of two streams.
 
-The compared theorems make no claim about states that depend on more than one space variable, flows with vacuum, times after the first shock, strong waves that are young, or rates in the supremum norm. The constants are not explicit.
+The compared theorems make no claim about states that depend on more than one space variable, flows with vacuum, times after the first shock, or rates in the supremum norm. The constants are not explicit.
 
 ## How to verify
 
@@ -77,6 +81,6 @@ Install [Lean via elan](https://lean-lang.org/install/), Git, Bash and Python 3.
 bash scripts/check.sh
 ```
 
-The script checks the source hashes, builds the proof library with the pinned toolchain and Mathlib, prints the nine theorem types and their axiom dependencies, and runs Lake Comparator. On success it ends with `PASS: nine proofs match the nine Lean statements.` The expected placeholder warnings concern only the nine comparison statements.
+The script checks the source hashes, builds the proof library with the pinned toolchain and Mathlib, prints the sixteen theorem types and their axiom dependencies, and runs Lake Comparator. On success it ends with `PASS: sixteen proofs match the sixteen Lean statements.` The expected placeholder warnings concern only the sixteen comparison statements.
 
 Copyright (C) Dave Goel 2026–now. All rights reserved.

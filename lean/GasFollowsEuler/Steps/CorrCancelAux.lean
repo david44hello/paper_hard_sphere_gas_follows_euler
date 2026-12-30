@@ -233,6 +233,9 @@ lemma gauss_tail2 {k K ρ : ℝ} (hk : 0 ≤ k) (hK : 0 ≤ K) (hρ : 0 ≤ ρ) 
   unfold gMom
   ring
 
+lemma ang_pow_mono {x y : ℝ} (h : x ≤ y) (w : Vec3) : ang w ^ x ≤ ang w ^ y :=
+  Real.rpow_le_rpow_of_exponent_le (one_le_ang w) h
+
 lemma ang_three (w : Vec3) : ang w ^ (3 : ℝ) = ang w ^ 3 := by exact_mod_cast Real.rpow_natCast (ang w) 3
 
 lemma abs_coord_le (w : Vec3) : |w 0| ≤ ang w := by
