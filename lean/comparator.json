@@ -1,0 +1,21 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "GasFollowsEuler.Results.theorem_1_1",
+    "GasFollowsEuler.Results.theorem_1_2",
+    "GasFollowsEuler.Results.theorem_1_2_mean",
+    "GasFollowsEuler.Results.theorem_1_3",
+    "GasFollowsEuler.Results.theorem_1_4",
+    "GasFollowsEuler.Results.proposition_5_5",
+    "GasFollowsEuler.Results.corollary_1_5",
+    "GasFollowsEuler.Results.corollary_1_6",
+    "GasFollowsEuler.Results.corollary_1_6_slow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
