@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-The main results of Part I of the paper are proved, Theorems 1.1 to 1.4 and Corollaries 1.5 and 1.6, and from Part II Theorems 1.10 and 1.11 and Corollary 11.2. Some supporting statements have a narrower form in Lean, which is enough for these proofs: Lemmas 2.2, 2.3, 2.4, 3.2, 4.1 and 10.1 (i) and Propositions 2.6, 4.3 (i) and 4.4. Lemma 5.9 (ii) is not in the library. The [guide](WHAT_TO_READ.md) gives the details. No result of others is assumed, and there are no custom Lean axioms. Theorems 1.7, 1.8, 1.9 and 12.1 are not in Lean.
+The files cover a part of version 2 of the paper, and all numbers on this page are those of version 2 unless the text says otherwise. The main results of Part I of version 2 are proved, Theorems 1.1 to 1.4 and Corollaries 1.5 and 1.6, and from Part II Theorems 1.10 and 1.11 and Corollary 11.2. Theorem 1.3 of version 3 is a new theorem and is not in Lean. Some supporting statements have a narrower form in Lean, which is enough for these proofs: Lemmas 2.2, 2.3, 2.4, 3.2, 4.1 and 10.1 (i) and Propositions 2.6, 4.3 (i) and 4.4. Lemma 5.9 (ii) is not in the library. The [guide](WHAT_TO_READ.md) gives the details. No result of others is assumed, and there are no custom Lean axioms. Theorems 1.7, 1.8, 1.9 and 12.1 are not in Lean.
 
 | Check | What it tells the reader | Result |
 |---|---|---|
@@ -14,7 +14,25 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hard_sph
 
 Theorem numbers as in version 2 of the paper.
 
-# A Planar Hard-Sphere Boltzmann Gas Follows Euler's Equations Until the First Shock, However Far From Local Equilibrium It Starts
+Version 3 renumbers several results, adds Theorem 1.3 and gives new proofs of some results. The Lean statements and proofs are unchanged. The declaration names retain the numbering of version 2. The [reading guide](WHAT_TO_READ.md) explains where the Lean proofs differ from the printed proofs of version 2.
+
+| Lean declaration | Version 2 | Version 3 |
+|---|---|---|
+| `theorem_1_1` | Theorem 1.1 | Theorem 1.1 |
+| `theorem_1_2` | Theorem 1.2 | Theorem 1.4 |
+| `theorem_1_2_mean` | the sentence after Theorem 1.2 | the sentence after Theorem 1.4 |
+| `theorem_1_3` | Theorem 1.3 | Theorem 9.3 |
+| `theorem_1_4`, `proposition_5_5`, `corollary_1_5` | Theorem 1.4, Proposition 5.5, Corollary 1.5 | not stated separately |
+| `corollary_1_6`, `corollary_1_6_slow` | Corollary 1.6 | not stated separately |
+| `theorem_1_10` | Theorem 1.10 | Theorem 3.3 |
+| `theorem_1_10_norm` | the remark after Theorem 1.10 | the remark after Theorem 3.3 |
+| `theorem_1_11_waves`, `theorem_1_11_flow` | Theorem 1.11 | Theorem 9.1 |
+| `corollary_11_2_mirror` | Corollary 11.2 (i) | Corollary 9.4 |
+| `corollary_11_2_waves`, `corollary_11_2_flow` | Corollary 11.2 (ii) | Corollary 9.2 |
+
+The formalization omits Theorems 1.2, 1.3, 3.1, 3.2 and 10.1 of version 3. The declaration `theorem_1_3` corresponds to Theorem 9.3 of version 3. The bound on mean distance in `proposition_5_5` requires a sufficiently old wave. It does not establish estimate (3.4) of version 3 for waves of every age.
+
+# The Boltzmann–Euler Limit in Hilbert's (1900) Sixth Problem Holds Until the First Shock for Planar Hard-Sphere Gases, However Far From Local Equilibrium They Start
 
 Dave Goel
 

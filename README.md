@@ -1,30 +1,33 @@
-# A Planar Hard-Sphere Boltzmann Gas Follows Euler's Equations Until the First Shock, However Far From Local Equilibrium It Starts
+# The Boltzmann–Euler Limit in Hilbert's (1900) Sixth Problem Holds Until the First Shock for Planar Hard-Sphere Gases, However Far From Local Equilibrium They Start
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-30)  
+**Version:** `v3` (2027-01-01)  
 **Permanent record:** https://mathpreprints.org/ZCDNX.RMSDN  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25790940  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25783826
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25783826  
+**Hexagon Math:** https://hexagonmath.org/2701.00068
 
 ## Abstract
 
-If the mean free path ε of a gas is small, the equations of Euler should describe it until a shock appears. This is a part of Hilbert's sixth problem. For the Boltzmann equation and smooth flows it is known for data that are close to a local Maxwellian. How much must one know about the gas at the beginning? We consider hard spheres, with one space and three velocity variables, and flows of any size with velocities in the direction of the space variable that are smooth on [0, T], without vacuum and constant far away. We give two answers. First, the gas may start far from local equilibrium. Let the datum be smooth in space, but possibly far from every Maxwellian at each point of a bounded interval outside of which the gas is in equilibrium. Then after a time of the order ε|log ε| the gas follows the flow that starts with the density, velocity and temperature of the datum, uniformly in space and in a weighted supremum norm in the velocity. Nothing has to be small except ε. Second, for rough data small entropy is enough. The entropy of the gas relative to the flow is on [0, T] at most C(H₀ + ε²), where H₀ is its value at the time zero and C depends only on the flow. The method of relative entropy would give such a bound if one could control the heat flux. To our knowledge this needed until now an assumption on the solution or stronger ones on the data. Here the data may contain dense drops, holes and beams of fast particles. The order is exact: on [0, T] no solution stays closer than c(H₀ + ε²) to a nonconstant flow, if ε is small. With a weaker rate the flow may have contact discontinuities of any strength, and the limit holds for all Riemann problems with velocities in this direction and without shocks and vacuum, on bounded time intervals. A rarefaction wave of any strength without vacuum, even one that starts from a jump, absorbs every disturbance with finite norm and entropy, however large: for fixed ε the solution converges to the wave for large times, uniformly in space. All data are bounded with velocity decay of an order larger than six, and in the second answer this need not be uniform in ε. The proof uses an exact identity for the entropy relative to the flow, with the temperature of the flow as a weight and in the mass coordinate of the gas. For every velocity distribution, however dense, hot or cold, the entropy production and the frequency of the collisions control the flux of entropy. And dense gas has few collisions, because it flies apart.
+A gas with a small mean free path ε should obey the Euler equations until the first shock. To derive this from the Boltzmann equation is a part of Hilbert's sixth problem, and for smooth flows it was known for gases that start close to local equilibrium. We prove it for hard spheres whose state depends on one space variable, and for flows along this variable, of any amplitude and without vacuum. An initial state that does not depend on ε and is in equilibrium outside of a bounded interval may be far from local equilibrium inside, for example two streams that run through each other. After a time that tends to zero with ε the gas follows the flow with its initial density, velocity and temperature, uniformly in space if the whole distribution is smooth, and in relative entropy if only these three functions are smooth. If the initial state changes with ε, it is enough that its entropy relative to the flow is small, and we find the exact order of the error. We also treat Riemann problems without shocks or vacuum, and show that for large times a rarefaction wave absorbs every disturbance of finite relative entropy, however large. We assume no bound for the solution, only that the data are bounded and decay fast enough for large velocities.
 
 ## Lean 4 Verification
 
 Lean 4 source: https://github.com/david44hello/paper_hard_sphere_gas_follows_euler/tree/main/lean (checked with Lean 4, lake comparator, and nanoda 0.4.32).
 
-The formalization is partial for version 2 of the paper, covering all main results of Part I and Theorems 1.10 and 1.11 and Corollary 11.2 of Part II unconditionally with no external results assumed, no custom Lean axioms, and no paper-specific steps assumed. Across 16 compared declarations (16 unconditional and 0 conditional) in `GasFollowsEuler.Results`, Lean proves Theorems 1.1 (`theorem_1_1`), 1.2 (`theorem_1_2`), the sentence after Theorem 1.2 (`theorem_1_2_mean`), Theorems 1.3 (`theorem_1_3`) and 1.4 (`theorem_1_4`), Proposition 5.5 (`proposition_5_5`), Corollaries 1.5 (`corollary_1_5`) and 1.6 (`corollary_1_6` and `corollary_1_6_slow`), Theorem 1.10 (`theorem_1_10`) and the remark after it (`theorem_1_10_norm`), Theorem 1.11 (`theorem_1_11_waves` and `theorem_1_11_flow`), and Corollary 11.2 (`corollary_11_2_mirror`, `corollary_11_2_waves`, and `corollary_11_2_flow`). Some supporting statements have a narrower form in Lean, which is enough for these proofs: Lemmas 2.2, 2.3, 2.4, 3.2, 4.1, and 10.1(i) and Propositions 2.6, 4.3(i), and 4.4; Lemma 5.9(ii) is not in the library (see `lean/WHAT_TO_READ.md` for details). Not formalized: Theorems 1.7, 1.8, 1.9, and 12.1 of Part II. See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the full map.
+Theorem numbers as in version 3 of the paper. The Lean files were made for version 2, and their names keep the numbers of version 2.
 
-Theorem numbers as in version 2 of the paper.
+The formalization is partial. Its 16 compared declarations in `GasFollowsEuler.Results` are proved with no external results assumed, no custom Lean axioms, and no paper-specific steps assumed. They prove Theorem 1.1 (`theorem_1_1`), Theorem 1.4 (`theorem_1_2`) and the sentence after it on the mean distance (`theorem_1_2_mean`), Theorem 3.3 (`theorem_1_10`) and the remark after it on the norm (`theorem_1_10_norm`), Theorem 9.1 (`theorem_1_11_waves` and `theorem_1_11_flow`), Corollary 9.2 (`corollary_11_2_waves` and `corollary_11_2_flow`), Theorem 9.3 (`theorem_1_3`), and Corollary 9.4 (`corollary_11_2_mirror`). The other five declarations (`theorem_1_4`, `proposition_5_5`, `corollary_1_5`, `corollary_1_6`, and `corollary_1_6_slow`) prove results of version 2 that version 3 no longer states separately.
+
+Not formalized: Theorem 1.2, Theorem 1.3 (new in version 3; the declaration `theorem_1_3` is Theorem 9.3), Theorems 3.1 and 3.2, and Theorem 10.1. Version 3 proves some of the results above in a new way, and these new proofs are not in Lean. Some supporting statements have a narrower form in Lean, which is enough for the Lean proofs (see `lean/WHAT_TO_READ.md`). See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the full map.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hard_sphere_gas_follows_euler/
 
 ## Contents
 
-- `paper/hard_sphere_gas_follows_euler_v2.pdf`: the paper (v2, 87 pages).
-- `paper/hard_sphere_gas_follows_euler_v2.tex`: its LaTeX source.
-- `lean/`: the Lean 4 formalization (partial).
+- `paper/hard_sphere_gas_follows_euler_v3.pdf`: the paper (v3, 85 pages).
+- `paper/hard_sphere_gas_follows_euler_v3.tex`: its LaTeX source.
+- `paper/fig_data.pdf, paper/fig_rate.pdf, paper/fig_waves.pdf, paper/fig_drop.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -32,8 +35,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- `lean/`: Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
-- Third-party dependencies listed in `lean/lake-manifest.json` retain their respective licenses.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

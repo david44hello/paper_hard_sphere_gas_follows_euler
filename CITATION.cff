@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "A Planar Hard-Sphere Boltzmann Gas Follows Euler's Equations Until the First Shock, However Far From Local Equilibrium It Starts"
+title: "The Boltzmann–Euler Limit in Hilbert's (1900) Sixth Problem Holds Until the First Shock for Planar Hard-Sphere Gases, However Far From Local Equilibrium They Start"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-30
+version: "v3"
+date-released: 2027-01-01
 doi: "10.5281/zenodo.25783826"
 repository-code: "https://github.com/david44hello/paper_hard_sphere_gas_follows_euler"
